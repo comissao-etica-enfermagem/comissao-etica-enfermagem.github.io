@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demonstração · Relatos éticos de enfermagem</title>
+<meta name="description" content="Demonstração do novo canal de relatos éticos: formulário em etapas e painel da comissão. Dados fictícios.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Demonstração · Relatos éticos de enfermagem">
+<meta property="og:description" content="Teste o novo formulário de relatos e o painel da Comissão de Ética. Apenas dados fictícios, nada é enviado.">
+<meta property="og:image" content="https://robissu64.github.io/relatos-etica-enfermagem/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  /* VOICE calma e institucional, como um serviço hospitalar
+     IDEA o mesmo app nos dois lados do balcão: quem relata e quem recebe
+     PICTURE o próprio app, ao vivo, ocupando a tela
+     COLOUR verde-petróleo #0f5c58, branco, âmbar suave para o aviso de demonstração
+     TYPE fonte do sistema; LAYOUT faixa fina com abas e o app embaixo, em tela cheia */
+  :root{--brand:#0f5c58;--brand-escuro:#0b4a47;--ink:#132120;--muted:#5a6a68;--bg:#f2f5f4}
+  *{box-sizing:border-box;min-width:0}
+  html,body{margin:0;height:100%}
+  body{display:flex;flex-direction:column;height:100dvh;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+  .faixa{background:var(--brand-escuro);color:#fff;padding:10px max(3vw,14px);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+  .faixa h1{font-size:15px;font-weight:650;margin:0;white-space:nowrap}
+  .faixa p{margin:0;font-size:13px;opacity:.82;flex:1 1 260px}
+  .abas{display:flex;gap:4px;background:rgba(255,255,255,.1);border-radius:11px;padding:3px}
+  .aba{border:0;background:transparent;color:#fff;font:600 14px/1 inherit;padding:10px 14px;border-radius:9px;cursor:pointer;min-height:40px;white-space:nowrap}
+  .aba[aria-selected=true]{background:#fff;color:var(--brand)}
+  .aba:focus-visible,.reiniciar:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .reiniciar{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:500 13px inherit;padding:8px 12px;border-radius:9px;cursor:pointer;min-height:40px}
+  .reiniciar:hover{background:rgba(255,255,255,.1)}
+  .palco{flex:1;position:relative}
+  .palco iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+  .palco iframe[hidden]{display:none}
+  .aviso{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px);text-align:center}
+  .aviso.on{opacity:1}
+  @media (prefers-reduced-motion:reduce){.aviso{transition:none}}
+  @media (max-width:600px){.faixa p,.longo{display:none}.reiniciar{margin-left:auto}.abas{order:3;flex:1 1 100%}.aba{flex:1 1 0;padding:10px 6px}}
+</style>
+</head>
+<body>
+<header class="faixa">
+  <h1>Demonstração</h1>
+  <p>Envie um relato no formulário e veja-o chegar no painel da comissão. Use apenas dados fictícios.</p>
+  <div class="abas" role="tablist" aria-label="Área">
+    <button class="aba" role="tab" id="aba-formulario" aria-controls="f-formulario" data-vista="formulario">Formulário</button>
+    <button class="aba" role="tab" id="aba-painel" aria-controls="f-painel" data-vista="painel">Painel da comissão</button>
+  </div>
+  <button class="reiniciar" type="button" id="reiniciar">Reiniciar<span class="longo"> demonstração</span></button>
+</header>
+<main class="palco">
+  <iframe id="f-formulario" src="../index.html?demo" title="Formulário de relato" role="tabpanel" aria-labelledby="aba-formulario"></iframe>
+  <iframe id="f-painel" src="../painel/Painel.html" title="Painel da comissão" role="tabpanel" aria-labelledby="aba-painel" hidden></iframe>
+</main>
+<div class="aviso" id="aviso" role="status"></div>
+<script>
+{
+  const VISTAS = ['formulario', 'painel'];
+  const frame = v => document.getElementById('f-' + v);
+  const aviso = document.getElementById('aviso');
+  let timer;
+
+  function mostrar(v) {
+    if (!VISTAS.includes(v)) v = 'formulario';
+    for (const x of VISTAS) {
+      frame(x).hidden = x !== v;
+      document.getElementById('aba-' + x).setAttribute('aria-selected', String(x === v));
+    }
+  }
+  function avisar(txt) {
+    aviso.textContent = txt; aviso.classList.add('on');
+    clearTimeout(timer); timer = setTimeout(() => aviso.classList.remove('on'), 3500);
+  }
+
+  document.querySelector('.abas').addEventListener('click', e => {
+    const b = e.target.closest('[data-vista]'); if (!b) return;
+    location.hash = b.dataset.vista;
+    mostrar(b.dataset.vista);
+  });
+  window.addEventListener('hashchange', () => mostrar(location.hash.slice(1)));
+
+  // O formulário avisa quando um relato de demonstração é enviado; repassamos ao painel.
+  window.addEventListener('message', e => {
+    const m = e.data || {};
+    if (m.tipo === 'cee-demo-relato' && m.relato) {
+      try { frame('painel').contentWindow.postMessage(m, '*'); } catch (_) {}
+      avisar(`Relato ${m.relato.protocolo} enviado. Abra o Painel da comissão para vê-lo.`);
+    }
+  });
+
+  document.getElementById('reiniciar').addEventListener('click', () => {
+    try { localStorage.removeItem('cee-demo-relatos'); localStorage.removeItem('cee-demo-edicoes'); } catch (_) {}
+    try { sessionStorage.removeItem('cee-relato-rascunho'); } catch (_) {}
+    for (const v of VISTAS) frame(v).src = frame(v).getAttribute('src');
+    location.hash = 'formulario';
+    mostrar('formulario');
+    avisar('Demonstração reiniciada.');
+  });
+
+  mostrar(location.hash.slice(1));
+}
+</script>
+</body>
+</html>

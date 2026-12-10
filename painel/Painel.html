@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel · Comissão de Ética de Enfermagem</title>
+<style>
+  :root{
+    --bg:#f2f5f4; --card:#fff; --ink:#132120; --muted:#5a6a68; --line:#dde4e2;
+    --brand:#0f5c58; --brand-hover:#0b4a47; --brand-soft:#e4efee; --danger:#b42318;
+    --shadow:0 1px 2px rgba(16,40,38,.06),0 4px 16px rgba(16,40,38,.05);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  button,input,select,textarea{font:inherit;color:inherit}
+  .topo{background:var(--brand);color:#fff}
+  .topo-inner{max-width:1200px;margin:0 auto;padding:14px 20px;display:flex;gap:14px;align-items:center}
+  .selo{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+  .topo h1{font-size:16px;margin:0;font-weight:650;line-height:1.2}
+  .topo p{margin:0;font-size:13px;opacity:.8}
+  .topo .usuario{margin-left:auto;font-size:13px;opacity:.85;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40vw}
+  main{max-width:1200px;margin:0 auto;padding:20px}
+  .demo{background:#fff4d6;color:#6b4c00;border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:14px}
+  .demo[hidden]{display:none}
+
+  .filtros-status{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .fs{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;text-align:left;min-width:112px;transition:border-color .15s,background .15s}
+  .fs:hover{border-color:#b8c7c4}
+  .fs[aria-pressed=true]{border-color:var(--brand);background:var(--brand-soft)}
+  .fs .n{display:block;font-size:22px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+  .fs .l{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-top:2px}
+  .ponto{width:8px;height:8px;border-radius:50%;flex:none;background:var(--c,#999)}
+
+  .barra-ferramentas{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .barra-ferramentas input,.barra-ferramentas select{border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:9px 12px;min-height:42px;outline:none}
+  .barra-ferramentas input{flex:1;min-width:220px}
+  .barra-ferramentas select{min-width:200px;max-width:100%}
+  input:focus,select:focus,textarea:focus{border-color:var(--brand)!important;box-shadow:0 0 0 3px rgba(15,92,88,.15)}
+  .btn{border:0;border-radius:10px;padding:9px 16px;min-height:42px;font-weight:600;cursor:pointer}
+  .btn-pri{background:var(--brand);color:#fff}
+  .btn-pri:hover{background:var(--brand-hover)}
+  .btn-pri[disabled]{opacity:.6;cursor:progress}
+  .btn-sec{background:#fff;border:1.5px solid var(--line)}
+  .btn-sec:hover{background:#f4f7f6}
+
+  .tabela{background:var(--card);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  table{width:100%;border-collapse:collapse}
+  th{font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:600;text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);background:#fafcfb}
+  td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr{cursor:pointer;transition:background .1s}
+  tbody tr:hover{background:#f6faf9}
+  tbody tr:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+  tbody tr:last-child td{border-bottom:0}
+  .prot{font:600 13.5px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--brand);white-space:nowrap}
+  .sec{color:var(--muted);font-size:13px}
+  .sit{max-width:320px}
+  .badge{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600;white-space:nowrap;background:color-mix(in srgb,var(--c) 14%,#fff);color:color-mix(in srgb,var(--c) 80%,#000)}
+  .vazio{padding:48px 20px;text-align:center;color:var(--muted)}
+  @media (max-width:760px){
+    .filtros-status{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+    .fs{min-width:0;padding:8px 10px}.fs .n{font-size:18px}.fs .l{font-size:12px}
+    thead{display:none}
+    table,tbody,tr,td{display:block;width:100%}
+    tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+    td{border:0;padding:2px 0}
+    td.c-status{margin-top:6px}
+  }
+
+  dialog{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(620px,100vw);max-width:100vw;overflow:auto;background:var(--card);box-shadow:-8px 0 32px rgba(0,0,0,.15)}
+  dialog::backdrop{background:rgba(10,25,24,.35)}
+  dialog[open]{animation:desliza .22s ease}
+  @keyframes desliza{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+  .det-topo{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:16px 20px;display:flex;align-items:center;gap:12px;z-index:1}
+  .det-topo h2{margin:0;font-size:18px}
+  .fechar{margin-left:auto;background:none;border:0;width:40px;height:40px;border-radius:10px;cursor:pointer;font-size:22px;line-height:1;color:var(--muted)}
+  .fechar:hover{background:#f1f4f3}
+  .det-corpo{padding:8px 20px 28px}
+  .det-sec{padding:14px 0;border-bottom:1px solid var(--line)}
+  .det-sec:last-child{border-bottom:0}
+  .det-sec h3{font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--brand);margin:0 0 8px}
+  .det-sec dl{margin:0;display:grid;grid-template-columns:minmax(120px,36%) 1fr;gap:4px 12px}
+  .det-sec dt{color:var(--muted)}
+  .det-sec dd{margin:0;word-break:break-word}
+  .texto-longo{white-space:pre-wrap;background:#f7faf9;border-radius:10px;padding:12px 14px;margin:0}
+  .gestao{background:var(--brand-soft);border-radius:12px;padding:16px;margin-top:6px}
+  .gestao label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+  .gestao label:first-child{margin-top:0}
+  .gestao input,.gestao select,.gestao textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:9px 12px;min-height:42px;outline:none}
+  .gestao textarea{min-height:110px;resize:vertical}
+  .gestao-rodape{display:flex;align-items:center;gap:12px;margin-top:14px}
+  .gestao-rodape .info{font-size:13px;color:var(--muted)}
+  .gestao-rodape .btn{margin-left:auto}
+  .msg{font-size:13.5px;font-weight:600}
+  .msg.ok{color:#13795b}.msg.erro{color:var(--danger)}
+
+  .tela-cheia{max-width:520px;margin:60px auto;background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:28px;text-align:center}
+  .tela-cheia h2{margin:0 0 8px;font-size:20px}
+  .tela-cheia p{color:var(--muted);margin:0}
+  .carregando{color:var(--muted);text-align:center;padding:60px 0}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="topo-inner">
+    <div class="selo" aria-hidden="true">CEE</div>
+    <div><h1>Painel da Comissão de Ética</h1><p>Relatos e ocorrências</p></div>
+    <div class="usuario" id="usuario"></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="carregando" id="carregando">Carregando relatos…</div>
+  <div id="app" hidden>
+    <div class="demo" id="demo" hidden>Modo demonstração: dados fictícios. Os relatos enviados no formulário de demonstração aparecem aqui, e as alterações ficam só neste navegador.</div>
+    <div class="filtros-status" id="filtros-status" role="group" aria-label="Filtrar por status"></div>
+    <div class="barra-ferramentas">
+      <input type="search" id="busca" placeholder="Buscar por protocolo, setor, paciente, texto…" aria-label="Buscar">
+      <select id="filtro-situacao" aria-label="Filtrar por situação"><option value="">Todas as situações</option></select>
+      <button class="btn btn-sec" id="btn-atualizar" type="button">Atualizar</button>
+    </div>
+    <div class="tabela">
+      <table>
+        <thead><tr><th>Protocolo</th><th>Recebido</th><th>Ocorrência</th><th>Setor</th><th>Situação</th><th>Status</th></tr></thead>
+        <tbody id="linhas"></tbody>
+      </table>
+      <div class="vazio" id="vazio" hidden>Nenhum relato encontrado com esses filtros.</div>
+    </div>
+  </div>
+</main>
+
+<dialog id="detalhe" aria-labelledby="det-titulo">
+  <div class="det-topo">
+    <h2 id="det-titulo" class="prot"></h2>
+    <span id="det-badge"></span>
+    <button class="fechar" type="button" aria-label="Fechar" data-fechar>&times;</button>
+  </div>
+  <div class="det-corpo" id="det-corpo"></div>
+</dialog>
+
+<script>
+const CORES = {
+  'Recebido': '#2563eb', 'Em análise': '#b7791f', 'Aguardando informações': '#7c3aed',
+  'Encaminhado': '#0f766e', 'Concluído': '#15803d', 'Arquivado': '#6b7280',
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MODO_DEMO = !(window.google && google.script && google.script.run);
+let estado = { relatos: [], status: [], usuario: '' };
+let filtroStatus = '';
+
+/* ---------- Comunicação com o Apps Script ---------- */
+function chamar(fn, ...args) {
+  if (MODO_DEMO) return Demo[fn](...args);
+  return new Promise((ok, falha) => google.script.run.withSuccessHandler(ok).withFailureHandler(falha)[fn](...args));
+}
+
+/* ---------- Formatação ---------- */
+function fmtDataHora(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (isNaN(d)) return iso;
+  return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+}
+function haQuanto(iso) {
+  const d = new Date(iso); if (isNaN(d)) return '';
+  const dias = Math.floor((Date.now() - d) / 864e5);
+  return dias <= 0 ? 'hoje' : dias === 1 ? 'há 1 dia' : `há ${dias} dias`;
+}
+const badge = s => `<span class="badge" style="--c:${CORES[s] || '#6b7280'}"><span class="ponto"></span>${esc(s || '—')}</span>`;
+
+/* ---------- Render ---------- */
+function filtrados() {
+  const q = $('busca').value.trim().toLowerCase();
+  const sit = $('filtro-situacao').value;
+  return estado.relatos.filter(r =>
+    (!filtroStatus || r.status === filtroStatus) &&
+    (!sit || (sit === 'Outro' ? r.situacao.startsWith('Outro') : r.situacao === sit)) &&
+    (!q || [r.protocolo, r.setor, r.situacao, r.pacienteNome, r.pacienteProntuario, r.descricao, r.responsavel, r.categoria]
+      .some(v => String(v || '').toLowerCase().includes(q))));
+}
+
+function renderFiltros() {
+  const cont = { '': estado.relatos.length };
+  estado.status.forEach(s => cont[s] = 0);
+  estado.relatos.forEach(r => cont[r.status] = (cont[r.status] || 0) + 1);
+  const itens = [['', 'Todos', '#0f5c58'], ...estado.status.map(s => [s, s, CORES[s]])];
+  $('filtros-status').innerHTML = itens.map(([v, l, c]) =>
+    `<button type="button" class="fs" data-status="${esc(v)}" aria-pressed="${filtroStatus === v}">
+       <span class="n">${cont[v] || 0}</span><span class="l"><span class="ponto" style="--c:${c}"></span>${esc(l)}</span></button>`).join('');
+
+  const sel = $('filtro-situacao'), atual = sel.value;
+  const sits = [...new Set(estado.relatos.map(r => r.situacao.startsWith('Outro') ? 'Outro' : r.situacao).filter(Boolean))].sort();
+  sel.innerHTML = '<option value="">Todas as situações</option>' + sits.map(s => `<option value="${esc(s)}">${esc(s === 'Outro' ? 'Outras situações' : s)}</option>`).join('');
+  sel.value = sits.includes(atual) ? atual : '';
+}
+
+function renderLista() {
+  const lista = filtrados();
+  $('linhas').innerHTML = lista.map(r => `
+    <tr tabindex="0" data-prot="${esc(r.protocolo)}">
+      <td><span class="prot">${esc(r.protocolo)}</span></td>
+      <td>${esc(fmtDataHora(r.recebidoEm).split(' ')[0])}<div class="sec">${esc(haQuanto(r.recebidoEm))}</div></td>
+      <td>${esc(r.dataOcorrencia)}${r.horaOcorrencia ? `<div class="sec">${esc(r.horaOcorrencia)}</div>` : ''}</td>
+      <td>${esc(r.setor)}</td>
+      <td class="sit">${esc(r.situacao)}${r.envolvePaciente === 'SIM' ? '<div class="sec">Envolveu paciente</div>' : ''}</td>
+      <td class="c-status">${badge(r.status)}${r.responsavel ? `<div class="sec">${esc(r.responsavel)}</div>` : ''}</td>
+    </tr>`).join('');
+  $('vazio').hidden = lista.length > 0;
+}
+
+function render() { renderFiltros(); renderLista(); }
+
+/* ---------- Detalhe ---------- */
+function abrirDetalhe(prot) {
+  const r = estado.relatos.find(x => x.protocolo === prot); if (!r) return;
+  const dl = linhas => `<dl>${linhas.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v || '—')}</dd>`).join('')}</dl>`;
+  const temDenunciante = r.denuncianteNome || r.denuncianteCoren || r.denuncianteSetor || r.denuncianteNascimento;
+  $('det-titulo').textContent = r.protocolo;
+  $('det-badge').innerHTML = badge(r.status);
+  $('det-corpo').innerHTML = `
+    <div class="det-sec"><h3>Ocorrência</h3>${dl([
+      ['Recebido em', fmtDataHora(r.recebidoEm)],
+      ['Data', r.dataOcorrencia + (r.horaOcorrencia ? ' às ' + r.horaOcorrencia : '')],
+      ['Setor', r.setor], ['Categoria envolvida', r.categoria], ['Situação', r.situacao]])}</div>
+    <div class="det-sec"><h3>Paciente</h3>${r.envolvePaciente === 'SIM'
+      ? dl([['Nome', r.pacienteNome], ['Nascimento', r.pacienteNascimento], ['Prontuário', r.pacienteProntuario]])
+      : '<p class="sec" style="margin:0">Não envolveu assistência direta ao paciente.</p>'}</div>
+    <div class="det-sec"><h3>Relato</h3><p class="texto-longo">${esc(r.descricao)}</p></div>
+    <div class="det-sec"><h3>Denunciante</h3>${temDenunciante
+      ? dl([['Nome', r.denuncianteNome], ['Nascimento', r.denuncianteNascimento], ['Coren', r.denuncianteCoren], ['Setor', r.denuncianteSetor]])
+      : '<p class="sec" style="margin:0">Não se identificou.</p>'}</div>
+    <div class="det-sec"><h3>Acompanhamento da comissão</h3>
+      <form class="gestao" id="form-gestao">
+        <label for="g-status">Status</label>
+        <select id="g-status" name="status">${estado.status.map(s => `<option ${s === r.status ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
+        <label for="g-resp">Responsável</label>
+        <input id="g-resp" name="responsavel" maxlength="120" value="${esc(r.responsavel)}" placeholder="Membro da comissão responsável">
+        <label for="g-obs">Observações</label>
+        <textarea id="g-obs" name="observacoes" maxlength="5000" placeholder="Encaminhamentos, decisões, pendências…">${esc(r.observacoes)}</textarea>
+        <div class="gestao-rodape">
+          <span class="info" id="g-info">${r.atualizadoEm ? `Atualizado ${esc(fmtDataHora(r.atualizadoEm))} por ${esc(r.atualizadoPor)}` : 'Ainda sem atualização'}</span>
+          <span class="msg" id="g-msg" role="status"></span>
+          <button class="btn btn-pri" type="submit">Salvar</button>
+        </div>
+      </form>
+    </div>`;
+  $('form-gestao').addEventListener('submit', e => { e.preventDefault(); salvar(r, e.target); });
+  $('detalhe').showModal();
+  $('detalhe').scrollTop = 0;
+}
+
+async function salvar(r, f) {
+  const btn = f.querySelector('button[type=submit]'), msg = $('g-msg');
+  const mud = { status: f.status.value, responsavel: f.responsavel.value.trim(), observacoes: f.observacoes.value.trim() };
+  btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Salvando…';
+  try {
+    const res = await chamar('atualizarRelato', r.protocolo, mud);
+    Object.assign(r, mud, { atualizadoEm: res.atualizadoEm, atualizadoPor: res.atualizadoPor });
+    msg.className = 'msg ok'; msg.textContent = 'Salvo';
+    $('g-info').textContent = `Atualizado ${fmtDataHora(res.atualizadoEm)} por ${res.atualizadoPor}`;
+    $('det-badge').innerHTML = badge(r.status);
+    render();
+  } catch (e) {
+    msg.className = 'msg erro'; msg.textContent = 'Erro ao salvar: ' + (e && e.message || e);
+  } finally { btn.disabled = false; }
+}
+
+/* ---------- Carga ---------- */
+async function carregar() {
+  try {
+    const dados = await chamar('carregarPainel');
+    estado = dados;
+    $('usuario').textContent = dados.usuario || '';
+    $('carregando').hidden = true; $('app').hidden = false; $('demo').hidden = !MODO_DEMO;
+    render();
+  } catch (e) {
+    const semAcesso = String(e && e.message || e).includes('SEM_ACESSO');
+    $('main').innerHTML = `<div class="tela-cheia">
+      <h2>${semAcesso ? 'Acesso restrito à comissão' : 'Não foi possível carregar'}</h2>
+      <p>${semAcesso
+        ? 'Sua conta não tem permissão para ver os relatos. Se você faz parte da Comissão de Ética, peça à coordenação para compartilhar a planilha de relatos com seu e-mail.'
+        : esc(e && e.message || e)}</p></div>`;
+  }
+}
+
+/* ---------- Eventos ---------- */
+$('filtros-status').addEventListener('click', e => {
+  const b = e.target.closest('[data-status]'); if (!b) return;
+  filtroStatus = b.dataset.status; render();
+});
+$('busca').addEventListener('input', renderLista);
+$('filtro-situacao').addEventListener('change', renderLista);
+$('btn-atualizar').addEventListener('click', carregar);
+$('linhas').addEventListener('click', e => { const tr = e.target.closest('tr[data-prot]'); if (tr) abrirDetalhe(tr.dataset.prot); });
+$('linhas').addEventListener('keydown', e => { if (e.key === 'Enter') { const tr = e.target.closest('tr[data-prot]'); if (tr) abrirDetalhe(tr.dataset.prot); } });
+$('detalhe').addEventListener('click', e => {
+  const r = $('detalhe').getBoundingClientRect();
+  const fora = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  if (fora || e.target.closest('[data-fechar]')) $('detalhe').close();
+});
+
+/* ---------- Dados fictícios para o modo demonstração ---------- */
+const CHAVE_DEMO = 'cee-demo-relatos', CHAVE_EDICOES = 'cee-demo-edicoes';
+const lerJSON = (k, padrao) => { try { return JSON.parse(localStorage.getItem(k) || 'null') || padrao; } catch (_) { return padrao; } };
+const gravarJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+const Demo = {
+  recebidos: [],   // relatos que chegam por mensagem (quando o navegador bloqueia o armazenamento)
+  edicoes: {},
+  carregarPainel() {
+    return this.base().then(d => {
+      const vistos = new Set(d.relatos.map(r => r.protocolo));
+      const novos = [...lerJSON(CHAVE_DEMO, []), ...this.recebidos].filter(r => r && r.protocolo && !vistos.has(r.protocolo) && vistos.add(r.protocolo));
+      novos.sort((a, b) => String(b.recebidoEm).localeCompare(String(a.recebidoEm)));
+      const vazio = { pacienteNome: '', pacienteNascimento: '', pacienteProntuario: '', denuncianteNome: '', denuncianteNascimento: '', denuncianteCoren: '', denuncianteSetor: '', categoria: '', horaOcorrencia: '' };
+      d.relatos = [...novos.map(r => Object.assign({}, vazio, r)), ...d.relatos];
+      const ed = Object.assign({}, lerJSON(CHAVE_EDICOES, {}), this.edicoes);
+      d.relatos.forEach(r => { if (ed[r.protocolo]) Object.assign(r, ed[r.protocolo]); });
+      return d;
+    });
+  },
+  base() {
+    const dia = n => new Date(Date.now() - n * 864e5).toISOString();
+    return Promise.resolve({
+      usuario: 'demonstracao@exemplo.com',
+      status: Object.keys(CORES),
+      relatos: [
+        { protocolo: 'CEE-2026-00006', recebidoEm: dia(0), dataOcorrencia: '09/12/2026', horaOcorrencia: '22:40', setor: 'UTI Adulto', categoria: 'Técnico(a) de enfermagem', envolvePaciente: 'SIM', pacienteNome: 'Paciente Fictício A', pacienteNascimento: '12/03/1958', pacienteProntuario: '004512', situacao: 'Risco à segurança do paciente', descricao: 'Exemplo fictício: medicação administrada sem dupla checagem durante a troca de plantão. Paciente sem intercorrências.', status: 'Recebido', responsavel: '', observacoes: '', atualizadoEm: '', atualizadoPor: '' },
+        { protocolo: 'CEE-2026-00005', recebidoEm: dia(2), dataOcorrencia: '07/12/2026', horaOcorrencia: '', setor: 'Pronto-Socorro', categoria: 'Enfermeiro(a)', envolvePaciente: 'NÃO', situacao: 'Violação do sigilo profissional', descricao: 'Exemplo fictício: comentários sobre o quadro clínico de um paciente em área de circulação pública.', denuncianteNome: 'Colaborador Fictício', denuncianteCoren: '000000-ENF', denuncianteSetor: 'Pronto-Socorro', status: 'Em análise', responsavel: 'Membro da comissão 1', observacoes: 'Agendar escuta dos envolvidos.', atualizadoEm: dia(1), atualizadoPor: 'demonstracao@exemplo.com' },
+        { protocolo: 'CEE-2026-00004', recebidoEm: dia(6), dataOcorrencia: '03/12/2026', horaOcorrencia: '07:10', setor: 'Clínica Médica', categoria: 'Não sei informar', envolvePaciente: 'SIM', pacienteNome: 'Paciente Fictício B', pacienteProntuario: '008830', situacao: 'Falha nos registros de enfermagem (falsificação ou irregularidade)', descricao: 'Exemplo fictício: registros de sinais vitais lançados antes do horário de aferição.', status: 'Aguardando informações', responsavel: 'Membro da comissão 2', observacoes: 'Solicitado prontuário ao setor.', atualizadoEm: dia(3), atualizadoPor: 'demonstracao@exemplo.com' },
+        { protocolo: 'CEE-2026-00003', recebidoEm: dia(12), dataOcorrencia: '27/11/2026', horaOcorrencia: '', setor: 'Centro Cirúrgico', categoria: 'Enfermeiro(a)', envolvePaciente: 'NÃO', situacao: 'Outro: Pedido de orientação sobre recusa de procedimento', descricao: 'Exemplo fictício: dúvida sobre como proceder quando o profissional discorda eticamente de uma prescrição.', status: 'Concluído', responsavel: 'Membro da comissão 1', observacoes: 'Orientação enviada ao solicitante.', atualizadoEm: dia(8), atualizadoPor: 'demonstracao@exemplo.com' },
+        { protocolo: 'CEE-2026-00002', recebidoEm: dia(20), dataOcorrencia: '19/11/2026', horaOcorrencia: '14:00', setor: 'Pediatria', categoria: 'Auxiliar de enfermagem', envolvePaciente: 'SIM', pacienteNome: 'Paciente Fictício C', pacienteNascimento: '02/08/2019', pacienteProntuario: '011204', situacao: 'Omissão de assistência', descricao: 'Exemplo fictício: chamado de campainha sem resposta por período prolongado.', status: 'Encaminhado', responsavel: 'Membro da comissão 3', observacoes: 'Encaminhado à gerência de enfermagem.', atualizadoEm: dia(15), atualizadoPor: 'demonstracao@exemplo.com' },
+        { protocolo: 'CEE-2026-00001', recebidoEm: dia(34), dataOcorrencia: '05/11/2026', horaOcorrencia: '', setor: 'Ambulatório', categoria: '', envolvePaciente: 'NÃO', situacao: 'Negligência, imprudência ou imperícia suspeita', descricao: 'Exemplo fictício para teste do painel.', status: 'Arquivado', responsavel: '', observacoes: 'Relato de teste.', atualizadoEm: dia(30), atualizadoPor: 'demonstracao@exemplo.com' },
+      ].map(r => Object.assign({ pacienteNome: '', pacienteNascimento: '', pacienteProntuario: '', denuncianteNome: '', denuncianteNascimento: '', denuncianteCoren: '', denuncianteSetor: '' }, r)),
+    });
+  },
+  atualizarRelato(prot, mud) {
+    const res = { ok: true, atualizadoEm: new Date().toISOString(), atualizadoPor: 'demonstracao@exemplo.com' };
+    this.edicoes[prot] = Object.assign({}, mud, { atualizadoEm: res.atualizadoEm, atualizadoPor: res.atualizadoPor });
+    gravarJSON(CHAVE_EDICOES, Object.assign(lerJSON(CHAVE_EDICOES, {}), this.edicoes));
+    return new Promise(ok => setTimeout(() => ok(res), 400));
+  },
+};
+
+if (MODO_DEMO) {
+  window.addEventListener('message', e => {
+    const m = e.data || {};
+    if (m.tipo === 'cee-demo-relato' && m.relato) { Demo.recebidos.push(m.relato); carregar(); }
+    if (m.tipo === 'cee-demo-reiniciar') { Demo.recebidos = []; Demo.edicoes = {}; carregar(); }
+  });
+  window.addEventListener('storage', e => { if (e.key === CHAVE_DEMO) carregar(); });
+}
+carregar();
+</script>
+</body>
+</html>
