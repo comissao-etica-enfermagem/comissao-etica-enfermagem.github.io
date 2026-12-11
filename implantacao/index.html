@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Guia de instalação · Relatos éticos</title>
+<meta name="description" content="Passo a passo para a presidente da comissão instalar a planilha de relatos e o painel na própria conta Google.">
+<meta property="og:title" content="Guia de instalação · Relatos éticos">
+<meta property="og:description" content="Passo a passo para instalar a planilha de relatos e o painel da comissão na sua conta Google. Cerca de 20 minutos.">
+<meta property="og:image" content="https://robissu64.github.io/relatos-etica-enfermagem/og.png">
+<style>
+  :root{--brand:#0f5c58;--brand-soft:#e4efee;--ink:#132120;--muted:#5a6a68;--line:#dde4e2;--bg:#f2f5f4;--warn:#fff4d6;--warn-ink:#6b4c00}
+  *{box-sizing:border-box;min-width:0}
+  html,body{margin:0}
+  body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  .topo{background:var(--brand);color:#fff}
+  .topo-in{max-width:760px;margin:0 auto;padding:28px 20px 24px}
+  .topo h1{margin:0 0 6px;font-size:clamp(24px,5vw,32px);line-height:1.15}
+  .topo p{margin:0;opacity:.88}
+  main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+  .progresso{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 4px 10px}
+  .progresso div{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:6px}
+  .barra{height:6px;background:var(--line);border-radius:9px;overflow:hidden}.barra i{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
+  @media (prefers-reduced-motion:reduce){.barra i{transition:none}}
+  .aviso{background:#fff;border-radius:14px;padding:16px 18px;margin:0 0 18px;border-left:4px solid var(--brand)}
+  .aviso.am{background:var(--warn);color:var(--warn-ink);border-left-color:#c99a1c}
+  .parte{background:#fff;border-radius:14px;box-shadow:0 1px 2px rgba(16,40,38,.06),0 4px 16px rgba(16,40,38,.05);padding:22px 20px;margin:0 0 18px}
+  .parte h2{margin:0 0 4px;font-size:21px}
+  .parte .sub{margin:0 0 14px;color:var(--muted)}
+  ol{list-style:none;margin:0;padding:0;counter-reset:p}
+  li{counter-increment:p;display:grid;grid-template-columns:34px 1fr;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
+  li:first-child{border-top:0}
+  li::before{content:counter(p);width:30px;height:30px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-weight:700;display:grid;place-items:center;font-size:14px}
+  li.feito::before{content:"✓";background:var(--brand);color:#fff}
+  li.feito .txt{color:var(--muted)}
+  .txt{grid-column:2}
+  .txt b{color:var(--ink)}
+  .marcar{grid-column:2;justify-self:start;display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);cursor:pointer;margin-top:4px}
+  .marcar input{width:18px;height:18px;accent-color:var(--brand)}
+  code,.val{font:14px ui-monospace,SFMono-Regular,Consolas,monospace;background:#eef3f2;border-radius:6px;padding:2px 6px;overflow-wrap:anywhere}
+  .acoes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+  .btn{border:0;border-radius:10px;padding:10px 16px;min-height:44px;font:600 15px inherit;cursor:pointer;background:var(--brand);color:#fff}
+  .btn:hover{background:#0b4a47}
+  .btn.ok{background:#13795b}
+  .btn-sec{background:#fff;color:var(--brand);border:1.5px solid var(--line);text-decoration:none;display:inline-flex;align-items:center}
+  .btn-sec:hover{background:#f4f7f6}
+  .btn:focus-visible,.btn-sec:focus-visible{outline:3px solid rgba(15,92,88,.35);outline-offset:2px}
+  .opcoes{margin:8px 0 0;padding:10px 14px;background:#f7faf9;border-radius:10px;font-size:15px}
+  .opcoes div{display:flex;gap:8px;flex-wrap:wrap}.opcoes span{color:var(--muted)}
+  a{color:var(--brand)}
+</style>
+</head>
+<body>
+<header class="topo"><div class="topo-in">
+  <h1>Instalação do novo canal de relatos</h1>
+  <p>Passo a passo para criar a planilha de relatos e o painel da comissão na sua conta Google. Leva cerca de 20 minutos, de preferência no computador.</p>
+</div></header>
+
+<main>
+  <div class="progresso" aria-live="polite"><div><span>Seu progresso</span><span id="prog-txt">0 de 0</span></div><div class="barra"><i id="prog"></i></div></div>
+
+  <div class="aviso">
+    <b>Antes de começar:</b> entre no Google com a <b>sua conta</b> (a da presidência da comissão). Tudo o que for criado aqui fica no seu nome: você é a dona dos relatos. Os botões <b>Copiar</b> copiam cada parte do código; depois é só colar onde o passo indicar. Vá marcando os passos concluídos: o progresso fica salvo neste navegador.
+  </div>
+
+  <section class="parte">
+    <h2>Parte 1 · Planilha e recebimento dos relatos</h2>
+    <p class="sub">Cria a planilha onde os relatos chegam e o serviço que gera o número de protocolo.</p>
+    <ol>
+      <li><div class="txt">Abra <a href="https://sheets.new">sheets.new</a> para criar uma planilha nova. Dê o nome <b>Relatos – Comissão de Ética</b> (clicando em "Planilha sem título", no alto).</div></li>
+      <li><div class="txt">No menu da planilha, clique em <b>Extensões &gt; Apps Script</b>. Abre uma nova aba. No alto, clique em "Projeto sem título" e renomeie para <b>Recebimento de relatos</b>.</div></li>
+      <li><div class="txt">Apague todo o texto que aparece no arquivo <b>Código.gs</b> e cole o código de recebimento:
+        <div class="acoes"><button class="btn" type="button" data-copiar="../recebimento/Codigo.gs">Copiar código de recebimento</button></div></div></li>
+      <li><div class="txt">Na barra da esquerda, clique na engrenagem <b>Configurações do projeto</b> e marque <b>Mostrar arquivo de manifesto "appsscript.json" no editor</b>. Volte ao editor (ícone <b>&lt; &gt;</b>), abra o arquivo <b>appsscript.json</b>, apague o conteúdo e cole:
+        <div class="acoes"><button class="btn" type="button" data-copiar="../recebimento/appsscript.json">Copiar manifesto do recebimento</button></div></div></li>
+      <li><div class="txt">Clique no disquete para <b>salvar</b>. No alto, ao lado de "Executar", escolha a função <b>configurarPlanilha</b> e clique em <b>Executar</b>. O Google vai pedir autorização: <b>Revisar permissões</b> &gt; escolha sua conta &gt; <b>Avançado</b> &gt; <b>Acessar Recebimento de relatos (não seguro)</b> &gt; <b>Permitir</b>.
+        <p class="opcoes">O aviso de "não seguro" aparece porque o programa é novo e foi criado na sua própria conta, não por uma empresa verificada pelo Google. Depois disso, a planilha ganha uma aba <b>Relatos</b>.</p></div></li>
+      <li><div class="txt">Volte em <b>Configurações do projeto</b> e, no fim da página, em <b>Propriedades do script</b>, clique em <b>Adicionar propriedade do script</b>:
+        <div class="opcoes"><div><span>Propriedade:</span> <code>EMAILS_NOTIFICACAO</code></div><div><span>Valor:</span> seu e-mail e o da secretária, separados por vírgula, sem espaço</div></div>
+        Clique em <b>Salvar propriedades do script</b>. Esses e-mails recebem um aviso a cada relato novo (o aviso traz só o protocolo, nunca o conteúdo).</div></li>
+      <li><div class="txt">Clique em <b>Implantar &gt; Nova implantação</b>. Na engrenagem ao lado de "Selecione o tipo", escolha <b>App da Web</b> e preencha:
+        <div class="opcoes"><div><span>Descrição:</span> v1</div><div><span>Executar como:</span> <b>Eu</b></div><div><span>Quem pode acessar:</span> <b>Qualquer pessoa</b></div></div>
+        Clique em <b>Implantar</b>, depois em <b>Copiar</b> embaixo de "App da Web" (o endereço termina em <code>/exec</code>).</div></li>
+      <li><div class="txt"><b>Envie esse endereço para o responsável pela TI.</b> É com ele que o formulário passa a enviar os relatos para a sua planilha. Ele não dá acesso a nenhum relato: só permite registrar relatos novos.</div></li>
+    </ol>
+  </section>
+
+  <section class="parte">
+    <h2>Parte 2 · Painel da comissão</h2>
+    <p class="sub">Cria o painel onde vocês acompanham os relatos, mudam o status e anotam observações.</p>
+    <ol>
+      <li><div class="txt">Abra <a href="https://script.google.com/home/projects/create">script.google.com</a> para criar um projeto novo. Renomeie para <b>Painel da comissão</b>.</div></li>
+      <li><div class="txt">No arquivo <b>Código.gs</b>, apague o conteúdo e cole:
+        <div class="acoes"><button class="btn" type="button" data-copiar="../painel/Codigo.gs">Copiar código do painel</button></div></div></li>
+      <li><div class="txt">Clique no <b>+</b> ao lado de "Arquivos" &gt; <b>HTML</b> e dê o nome <b>Painel</b> (sem ".html"). Apague o conteúdo e cole:
+        <div class="acoes"><button class="btn" type="button" data-copiar="../painel/Painel.html">Copiar tela do painel</button></div></div></li>
+      <li><div class="txt">Como no passo 1.4: em <b>Configurações do projeto</b>, marque o manifesto, abra <b>appsscript.json</b> e cole:
+        <div class="acoes"><button class="btn" type="button" data-copiar="../painel/appsscript.json">Copiar manifesto do painel</button></div></div></li>
+      <li><div class="txt">Ainda em <b>Configurações do projeto &gt; Propriedades do script</b>, adicione:
+        <div class="opcoes"><div><span>Propriedade:</span> <code>PLANILHA_ID</code></div><div><span>Valor:</span> o código da planilha, que fica no endereço dela entre <code>/d/</code> e <code>/edit</code></div></div>
+        <p class="opcoes">Exemplo: em <span class="val">docs.google.com/spreadsheets/d/<b>1AbC…xyz</b>/edit</span> o código é <b>1AbC…xyz</b>.</p></div></li>
+      <li><div class="txt">Salve. Clique em <b>Implantar &gt; Nova implantação &gt; App da Web</b> e preencha:
+        <div class="opcoes"><div><span>Descrição:</span> v1</div><div><span>Executar como:</span> <b>Usuário que acessa o app da Web</b></div><div><span>Quem pode acessar:</span> <b>Qualquer pessoa com Conta do Google</b></div></div>
+        Clique em <b>Implantar</b> e copie o endereço do app da Web.</div></li>
+      <li><div class="txt">Abra esse endereço, autorize como no passo 1.5 e <b>salve nos favoritos</b>: esse é o seu painel.
+        <p class="opcoes">Opcional: volte ao projeto <b>Recebimento de relatos</b> e adicione a propriedade <code>URL_PAINEL</code> com esse endereço. Assim, o e-mail de aviso já traz o link do painel.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="parte">
+    <h2>Parte 3 · Acesso da secretária</h2>
+    <ol>
+      <li><div class="txt">Na planilha <b>Relatos – Comissão de Ética</b>, clique em <b>Compartilhar</b>, coloque o e-mail da secretária, escolha <b>Editor</b> e envie.</div></li>
+      <li><div class="txt">Envie para ela o endereço do painel. No primeiro acesso, ela também autoriza como no passo 1.5.</div></li>
+      <li><div class="txt"><b>Não compartilhe a planilha com mais ninguém.</b> O painel mostra os relatos para qualquer pessoa que tenha acesso à planilha. Para tirar alguém, basta remover o compartilhamento.</div></li>
+    </ol>
+  </section>
+
+  <section class="parte">
+    <h2>Parte 4 · Teste final</h2>
+    <ol>
+      <li><div class="txt">Quando a TI avisar que o formulário foi ligado à sua planilha, envie um relato de teste pelo formulário oficial.</div></li>
+      <li><div class="txt">Confira se chegou o e-mail de aviso e se o relato aparece no painel e na planilha.</div></li>
+      <li><div class="txt">No painel, mude o status do relato de teste para <b>Arquivado</b>. Pronto: o canal está funcionando.</div></li>
+    </ol>
+  </section>
+
+  <div class="aviso am"><b>Se algo der errado</b>, tire um print da tela com a mensagem e envie para a TI. Nenhum passo apaga dados: dá para refazer qualquer um deles.</div>
+</main>
+
+<script>
+{
+  const CHAVE = 'cee-guia-instalacao';
+  const itens = [...document.querySelectorAll('ol > li')];
+  let feitos = [];
+  try { feitos = JSON.parse(localStorage.getItem(CHAVE) || '[]'); } catch (_) {}
+
+  itens.forEach((li, i) => {
+    const lab = document.createElement('label');
+    lab.className = 'marcar';
+    lab.innerHTML = '<input type="checkbox"> Feito';
+    const cb = lab.querySelector('input');
+    cb.checked = feitos.includes(i);
+    li.classList.toggle('feito', cb.checked);
+    cb.addEventListener('change', () => {
+      li.classList.toggle('feito', cb.checked);
+      feitos = itens.map((_, j) => j).filter(j => itens[j].classList.contains('feito'));
+      try { localStorage.setItem(CHAVE, JSON.stringify(feitos)); } catch (_) {}
+      progresso();
+    });
+    li.appendChild(lab);
+  });
+
+  function progresso() {
+    const n = itens.filter(li => li.classList.contains('feito')).length;
+    document.getElementById('prog-txt').textContent = `${n} de ${itens.length} passos`;
+    document.getElementById('prog').style.width = (n / itens.length * 100) + '%';
+  }
+  progresso();
+
+  // Busca os arquivos de código já ao abrir, para o botão Copiar funcionar no clique.
+  const textos = {};
+  const botoes = [...document.querySelectorAll('[data-copiar]')];
+  for (const b of botoes) {
+    const url = b.dataset.copiar;
+    const abrir = document.createElement('a');
+    // No GitHub o arquivo abre com um botão de copiar; no Pages, .gs seria baixado em vez de exibido.
+    abrir.href = 'https://github.com/Robissu64/relatos-etica-enfermagem/blob/main/' + url.replace(/^\.\.\//, '');
+    abrir.className = 'btn-sec btn'; abrir.textContent = 'Ver o arquivo';
+    abrir.target = '_blank'; abrir.rel = 'noopener';
+    b.after(abrir);
+    fetch(url, { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject()).then(t => { textos[url] = t; })
+      .catch(() => { b.disabled = true; b.textContent = 'Não carregou: use "Ver o arquivo"'; });
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-copiar]'); if (!b) return;
+    const t = textos[b.dataset.copiar]; if (!t) return;
+    const original = b.dataset.rotulo || (b.dataset.rotulo = b.textContent);
+    navigator.clipboard.writeText(t).then(() => {
+      b.textContent = 'Copiado! Agora cole no Apps Script'; b.classList.add('ok');
+    }, () => {
+      b.textContent = 'Não copiou: use "Ver o arquivo" e copie tudo';
+    }).finally(() => setTimeout(() => { b.textContent = original; b.classList.remove('ok'); }, 3500));
+  });
+}
+</script>
+</body>
+</html>

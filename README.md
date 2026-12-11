@@ -7,6 +7,7 @@ planilha da conta Google do Instituto, sem servidor e sem custo.
 ```
 index.html     formulário público (publicado no GitHub Pages)
 demo/          demonstração com formulário + painel e dados fictícios
+implantacao/   guia passo a passo, com botões de copiar, para a presidente instalar
 recebimento/   Apps Script que grava na planilha e gera o nº de protocolo
 painel/        área restrita da comissão (status, responsável, observações)
 og.png         imagem da prévia do link no WhatsApp
@@ -14,6 +15,20 @@ og.png         imagem da prévia do link no WhatsApp
 
 - **Formulário:** `https://robissu64.github.io/relatos-etica-enfermagem/`
 - **Demonstração:** `https://robissu64.github.io/relatos-etica-enfermagem/demo/`
+- **Guia de instalação:** `https://robissu64.github.io/relatos-etica-enfermagem/implantacao/`
+
+## Quem é dono de quê
+
+| Parte | Proprietário | Outros acessos |
+|---|---|---|
+| Planilha de relatos | Presidente da comissão | Secretária como Editora |
+| Apps Script (recebimento e painel) | Presidente da comissão | Nenhum |
+| Código e site (este repositório) | TI | — |
+
+A TI não tem acesso à planilha nem aos scripts, então os relatos ficam só com a comissão, como o
+formulário promete. Para atualizar o código, a TI publica aqui e envia o arquivo novo à
+presidente, que o cola no Apps Script e cria uma nova versão da implantação (veja
+[Atualizações](#atualizações)).
 
 ## Como funciona
 
@@ -33,8 +48,8 @@ Membro da comissão ──► Apps Script "Painel" (executa como quem acessa) �
 
 ## Implantação (cerca de 20 minutos)
 
-Use **a conta institucional que será dona dos dados** (de preferência a da comissão ou da TI,
-não uma conta pessoal).
+Feita pela **presidente da comissão, na conta Google dela**, seguindo o guia em
+[implantacao/](implantacao/index.html). Os passos abaixo são o mesmo roteiro, em versão técnica.
 
 ### 1. Planilha + Recebimento
 
