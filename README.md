@@ -13,9 +13,9 @@ painel/        área restrita da comissão (status, responsável, observações)
 og.png         imagem da prévia do link no WhatsApp
 ```
 
-- **Formulário:** `https://robissu64.github.io/relatos-etica-enfermagem/`
-- **Demonstração:** `https://robissu64.github.io/relatos-etica-enfermagem/demo/`
-- **Guia de instalação:** `https://robissu64.github.io/relatos-etica-enfermagem/implantacao/`
+- **Formulário:** `https://comissao-etica-enfermagem.github.io/`
+- **Demonstração:** `https://comissao-etica-enfermagem.github.io/demo/`
+- **Guia de instalação:** `https://comissao-etica-enfermagem.github.io/implantacao/`
 
 ## Quem é dono de quê
 
