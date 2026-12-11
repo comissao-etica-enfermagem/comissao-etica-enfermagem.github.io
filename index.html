@@ -185,13 +185,13 @@
       </div>
       <div class="campo">
         <label class="rotulo" for="setor">Setor onde ocorreu <span class="obr">*</span></label>
-        <input type="text" id="setor" name="setor" list="lista-setores" maxlength="120" placeholder="Ex.: UTI Adulto, Pronto-Socorro…" aria-describedby="erro-setor">
-        <datalist id="lista-setores">
-          <option value="Pronto-Socorro"><option value="UTI Adulto"><option value="UTI Pediátrica"><option value="UTI Neonatal">
-          <option value="Centro Cirúrgico"><option value="Centro Obstétrico"><option value="Clínica Médica"><option value="Clínica Cirúrgica">
-          <option value="Pediatria"><option value="Maternidade"><option value="Ambulatório"><option value="Hemodiálise"><option value="CME">
-        </datalist>
+        <select id="setor" name="setor" data-setores aria-describedby="erro-setor"></select>
         <p class="erro" id="erro-setor" hidden></p>
+        <div class="condicional" id="cond-setor" hidden>
+          <label class="rotulo" for="setorOutro">Qual setor? <span class="obr">*</span></label>
+          <input type="text" id="setorOutro" name="setorOutro" maxlength="100" aria-describedby="erro-setorOutro">
+          <p class="erro" id="erro-setorOutro" hidden></p>
+        </div>
       </div>
       <div class="campo">
         <span class="rotulo" id="lbl-categoria">Categoria profissional envolvida <span class="opc">(opcional)</span></span>
@@ -299,7 +299,11 @@
       </div>
       <div class="campo">
         <label class="rotulo" for="denuncianteSetor">Setor em que atua</label>
-        <input type="text" id="denuncianteSetor" name="denuncianteSetor" list="lista-setores" maxlength="120">
+        <select id="denuncianteSetor" name="denuncianteSetor" data-setores></select>
+        <div class="condicional" id="cond-denuncianteSetor" hidden>
+          <label class="rotulo" for="denuncianteSetorOutro">Qual setor?</label>
+          <input type="text" id="denuncianteSetorOutro" name="denuncianteSetorOutro" maxlength="100">
+        </div>
       </div>
     </section>
 
@@ -350,6 +354,13 @@ const NO_APPS_SCRIPT = !!(window.google && google.script && google.script.run);
 const MODO_DEMO = new URLSearchParams(location.search).has('demo') || (!ENDPOINT && !NO_APPS_SCRIPT);
 /* ======================================================== */
 
+/* Setores do hospital (lista oficial enviada pela comissão). */
+const SETORES = ['UTI Adulto', 'UCI Neonatal', 'PPP', 'GO', 'Trauma', 'Clínica Médica', 'Centro Cirúrgico', 'CME',
+  'Lavanderia', 'Almoxarifado', 'Farmácia', 'Faturamento e Escriturários', 'Outro'];
+for (const sel of document.querySelectorAll('select[data-setores]')) {
+  sel.innerHTML = '<option value="">Selecione o setor</option>' + SETORES.map(x => `<option value="${x}">${x}</option>`).join('');
+}
+
 const form = document.getElementById('form');
 const etapas = [...form.querySelectorAll('.etapa')];
 const ULTIMA = 6, SUCESSO = 7;
@@ -395,7 +406,8 @@ const regras = {
   1: [
     ['dataOcorrencia', v => !!v || 'Informe a data da ocorrência.'],
     ['dataOcorrencia', v => !v || v <= hojeISO() || 'A data não pode estar no futuro.'],
-    ['setor', v => v.trim().length >= 2 || 'Informe o setor onde ocorreu.'],
+    ['setor', v => !!v || 'Selecione o setor onde ocorreu.'],
+    ['setorOutro', (v, d) => d.setor !== 'Outro' || v.trim().length >= 2 || 'Informe qual setor.'],
   ],
   2: [
     ['envolvePaciente', v => !!v || 'Selecione Sim ou Não.'],
@@ -451,6 +463,8 @@ function limparErro(nome) {
 function atualizarCondicionais() {
   const d = dados();
   $('cond-categoria').hidden = d.categoria !== 'Outra';
+  $('cond-setor').hidden = d.setor !== 'Outro';
+  $('cond-denuncianteSetor').hidden = d.denuncianteSetor !== 'Outro';
   $('cond-paciente').hidden = d.envolvePaciente !== 'SIM';
   $('cond-situacao').hidden = d.situacao !== 'Outro';
   $('contador').textContent = `${d.descricao.length} / 5000`;
@@ -464,7 +478,7 @@ function payload() {
   return {
     dataOcorrencia: fmtData(d.dataOcorrencia),
     horaOcorrencia: d.horaOcorrencia,
-    setor: d.setor.trim(),
+    setor: d.setor === 'Outro' ? 'Outro: ' + d.setorOutro.trim() : d.setor,
     categoria: d.categoria === 'Outra' ? (d.categoriaOutra.trim() || 'Outra') : d.categoria,
     envolvePaciente: d.envolvePaciente,
     pacienteNome: sim ? d.pacienteNome.trim() : '',
@@ -475,7 +489,7 @@ function payload() {
     denuncianteNome: d.denuncianteNome.trim(),
     denuncianteNascimento: fmtData(d.denuncianteNascimento),
     denuncianteCoren: d.denuncianteCoren.trim(),
-    denuncianteSetor: d.denuncianteSetor.trim(),
+    denuncianteSetor: d.denuncianteSetor === 'Outro' ? ('Outro' + (d.denuncianteSetorOutro.trim() ? ': ' + d.denuncianteSetorOutro.trim() : '')) : d.denuncianteSetor,
     site: d.site,
   };
 }

@@ -113,7 +113,9 @@ relato aparece só no painel de demonstração, no mesmo navegador. Nada é envi
   nascimento e prontuário (antes era um campo único). O nome passa a ser obrigatório nesse caso.
 - A **descrição da ocorrência agora é obrigatória** (mínimo de 30 caracteres). No Forms era opcional.
 - Foi adicionado o horário (o título do Forms dizia "Data e Horário", mas só pedia a data).
-- Categoria profissional e setor têm sugestões, mas aceitam texto livre.
+- O setor é escolhido na lista oficial do hospital (com "Outro" para digitar). A lista fica em
+  `SETORES`, no início do `<script>` de [index.html](index.html).
+- A categoria profissional tem opções prontas e "Outra" para digitar.
 - Identificação do denunciante continua opcional, agora em campos separados.
 - Foi incluída a declaração de veracidade, obrigatória para enviar.
 - Foram corrigidos erros de digitação ("Pronturário", "Risco a segurança").
