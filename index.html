@@ -349,7 +349,7 @@
    Servido pelo próprio Apps Script: pode deixar vazio, o envio usa google.script.run.
    Sem nenhum dos dois, ou com ?demo no endereço, roda em MODO DEMONSTRAÇÃO:
    nada é enviado à comissão. */
-const ENDPOINT = '';
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwzzyEZxuvb9B09p6JYfQ2y_zhfF7rqE1RWnJY8d7XP8GB4PPCU3zh4oArE19FAO24RVw/exec';
 const NO_APPS_SCRIPT = !!(window.google && google.script && google.script.run);
 const MODO_DEMO = new URLSearchParams(location.search).has('demo') || (!ENDPOINT && !NO_APPS_SCRIPT);
 /* ======================================================== */
