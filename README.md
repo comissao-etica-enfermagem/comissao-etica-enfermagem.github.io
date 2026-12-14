@@ -8,6 +8,7 @@ planilha da conta Google do Instituto, sem servidor e sem custo.
 index.html     formulário público (publicado no GitHub Pages)
 demo/          demonstração com formulário + painel e dados fictícios
 implantacao/   guia passo a passo, com botões de copiar, para a presidente instalar
+qrcode/        cartaz A4 com QR Code do formulário (HTML, PDF, PNG e SVG)
 recebimento/   Apps Script que grava na planilha e gera o nº de protocolo
 painel/        área restrita da comissão (status, responsável, observações)
 og.png         imagem da prévia do link no WhatsApp
@@ -15,6 +16,7 @@ og.png         imagem da prévia do link no WhatsApp
 
 - **Formulário:** `https://comissao-etica-enfermagem.github.io/`
 - **Demonstração:** `https://comissao-etica-enfermagem.github.io/demo/`
+- **Cartaz com QR Code:** `https://comissao-etica-enfermagem.github.io/qrcode/`
 - **Guia de instalação:** `https://comissao-etica-enfermagem.github.io/implantacao/`
 
 ## Quem é dono de quê
