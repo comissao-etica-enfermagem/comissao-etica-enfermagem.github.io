@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panfleto · Comissão de Ética de Enfermagem</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f5c58">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #0f5c58; --verde-fundo: #0a3f3c; --verde-claro: #e4efed; --ambar: #f0b454;
+    --papel: #fbf8f2; --texto: #1c2a28; --suave: #56645f; --linha: #dcd6c8;
+    --titulo: "Fraunces", Georgia, "Times New Roman", serif;
+    --corpo: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--corpo); color: var(--texto); background: #e9ecea;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .acoes { max-width: 210mm; margin: 20px auto 14px; padding: 0 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .acoes p { flex: 1 1 100%; margin: 0 0 2px; color: var(--suave); font-size: 15px; line-height: 1.4; }
+  .btn { display: inline-flex; padding: 11px 18px; border-radius: 10px; border: 1px solid var(--verde); font: 600 15px/1 var(--corpo);
+         text-decoration: none; cursor: pointer; background: #fff; color: var(--verde); }
+  .btn.principal { background: var(--verde); color: #fff; }
+
+  .moldura { width: 210mm; margin: 0 auto 32px; }
+  .folha { position: relative; width: 210mm; height: 297mm; overflow: hidden; background: var(--papel);
+           box-shadow: 0 4px 28px rgba(10,63,60,.18); display: flex; flex-direction: column; }
+
+  /* Topo */
+  .topo { position: relative; flex: 0 0 130mm; padding: 14mm 16mm 0; color: #fff;
+          background: radial-gradient(120mm 90mm at 88% 8%, #17807a 0%, transparent 70%), linear-gradient(160deg, var(--verde) 0%, var(--verde-fundo) 100%); }
+  .topo .aneis { position: absolute; right: -34mm; top: -30mm; width: 170mm; height: 170mm; opacity: .16; }
+  .topo .arco { position: absolute; left: 0; right: 0; bottom: -.2mm; width: 100%; height: 9mm; display: block; }
+  .marca { position: relative; display: flex; align-items: center; gap: 3.4mm; }
+  .selo { flex: 0 0 auto; display: grid; place-items: center; width: 13mm; height: 13mm; border-radius: 3.6mm;
+          background: var(--ambar); color: var(--verde-fundo); font: 700 4.4mm/1 var(--corpo); letter-spacing: .2mm; }
+  .marca b { display: block; font-weight: 700; font-size: 4.3mm; }
+  .marca div span { display: block; font-size: 3.3mm; opacity: .8; margin-top: .8mm; }
+  .chamada { position: relative; width: 98mm; margin-top: 12mm; }
+  .sobre { display: inline-block; font-size: 3.2mm; font-weight: 700; letter-spacing: .5mm; text-transform: uppercase; color: var(--ambar); }
+  h1 { margin: 3.5mm 0 0; font: 500 16.5mm/0.98 var(--titulo); letter-spacing: -.35mm; }
+  h1 em { font-style: italic; color: var(--ambar); }
+  .chamada p { margin: 5mm 0 0; font-size: 4.3mm; line-height: 1.42; color: rgba(255,255,255,.88); }
+
+  /* Cartão do QR */
+  .cartao { position: absolute; z-index: 2; right: 15mm; top: 36mm; width: 76mm; padding: 6mm 6mm 5mm; border-radius: 6mm; background: #fff;
+            box-shadow: 0 6mm 14mm rgba(6,40,38,.28); text-align: center; color: var(--texto); }
+  .cartao::before { content: ""; position: absolute; inset: 1.6mm; border: .35mm dashed #c9d9d6; border-radius: 4.6mm; pointer-events: none; }
+  .cartao img { position: relative; display: block; width: 64mm; height: 64mm; margin: 0 auto; }
+  .cartao .aponte { position: relative; margin: 2.5mm 0 0; font: 600 4.5mm/1.15 var(--titulo); color: var(--verde); white-space: nowrap; }
+  .cartao .dica { position: relative; margin: 1.6mm 0 0; font-size: 3.2mm; color: var(--suave); }
+  .fita { position: absolute; top: -4.2mm; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 1.9mm 4.4mm; border-radius: 10mm;
+          background: var(--ambar); color: var(--verde-fundo); font-size: 3.1mm; font-weight: 700; letter-spacing: .3mm; text-transform: uppercase; }
+
+  /* Corpo */
+  .corpo { flex: 1; display: flex; flex-direction: column; padding: 18mm 16mm 0; }
+  .rotulo { display: flex; align-items: center; gap: 3mm; margin: 0 0 5mm; font-size: 3.2mm; font-weight: 700; letter-spacing: .5mm; text-transform: uppercase; color: var(--verde); }
+  .rotulo::after { content: ""; flex: 1; height: .3mm; background: var(--linha); }
+
+  .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm; margin: 0; padding: 0; list-style: none; }
+  .passos li { position: relative; padding-left: 15mm; }
+  .passos .n { position: absolute; left: 0; top: -2.2mm; font: 500 15mm/1 var(--titulo); font-style: italic; color: var(--ambar); -webkit-text-stroke: .1mm #d99a35; }
+  .passos b { display: block; font: 600 4.9mm/1.15 var(--titulo); }
+  .passos span { display: block; margin-top: 1.4mm; font-size: 3.55mm; line-height: 1.4; color: var(--suave); }
+
+  .situacoes { margin-top: 9mm; }
+  .etiquetas { display: flex; flex-wrap: wrap; gap: 2.4mm; margin: 0; padding: 0; list-style: none; }
+  .etiquetas li { padding: 2.3mm 4.2mm; border-radius: 10mm; border: .3mm solid #c5d8d5; background: #fff; font-size: 3.65mm; font-weight: 500; color: var(--verde-fundo); }
+  .etiquetas li.mais { background: var(--verde); border-color: var(--verde); color: #fff; }
+
+  .garantias { margin-top: 9mm; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 5mm; background: var(--verde-claro); }
+  .garantias div { padding: 5.5mm 5mm; display: flex; gap: 3.2mm; align-items: flex-start; }
+  .garantias div + div { border-left: .3mm solid #c5d8d5; }
+  .garantias svg { flex: 0 0 8mm; width: 8mm; height: 8mm; color: var(--verde); }
+  .garantias b { display: block; font-size: 3.9mm; font-weight: 700; color: var(--verde-fundo); }
+  .garantias span { display: block; margin-top: 1mm; font-size: 3.3mm; line-height: 1.38; color: #3f524e; }
+
+  .rodape { margin-top: auto; flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 6mm; margin-left: -16mm; margin-right: -16mm;
+            padding: 5.2mm 16mm; background: var(--verde-fundo); color: #fff; }
+  .rodape small { display: block; font-size: 2.9mm; letter-spacing: .4mm; text-transform: uppercase; opacity: .7; }
+  .rodape strong { display: block; margin-top: .8mm; font-size: 5mm; font-weight: 700; color: var(--ambar); }
+  .rodape p { margin: 0; max-width: 70mm; text-align: right; font-size: 3.2mm; line-height: 1.4; opacity: .85; }
+
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: #fff; }
+    .acoes { display: none; }
+    .moldura { margin: 0; zoom: 1 !important; }
+    .folha { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="acoes">
+    <p>Panfleto em tamanho A4. Para imprimir menor (A5), escolha "2 páginas por folha" ou "ajustar à página" na janela de impressão.</p>
+    <a class="btn principal" href="panfleto.pdf" download="panfleto-relato-etico.pdf">Baixar panfleto em PDF</a>
+    <button class="btn" type="button" onclick="window.print()">Imprimir</button>
+    <a class="btn" href="../qrcode/">Versão simples (só o QR Code)</a>
+  </div>
+
+  <div class="moldura" id="moldura">
+  <main class="folha">
+    <header class="topo">
+      <svg class="aneis" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width=".7" aria-hidden="true">
+        <circle cx="100" cy="100" r="22"/><circle cx="100" cy="100" r="38"/><circle cx="100" cy="100" r="54"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="86"/><circle cx="100" cy="100" r="99"/>
+      </svg>
+
+      <div class="marca">
+        <span class="selo">CEE</span>
+        <div><b>Comissão de Ética de Enfermagem</b><span>Registro de ocorrências e relatos éticos</span></div>
+      </div>
+
+      <div class="chamada">
+        <span class="sobre">Canal oficial de relatos</span>
+        <h1>Sua voz <em>protege</em> o cuidado.</h1>
+        <p>Um canal direto com a comissão para relatos, notificações, denúncias e pedidos de orientação sobre ética na enfermagem.</p>
+      </div>
+
+      <svg class="arco" viewBox="0 0 210 9" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9 V6 Q105 -5 210 6 V9 Z" fill="#fbf8f2"/></svg>
+    </header>
+
+    <aside class="cartao">
+      <span class="fita">Leva cerca de 5 minutos</span>
+      <img src="../qrcode/qrcode-formulario.svg" alt="QR Code que abre o formulário de relato ético">
+      <p class="aponte">Aponte a câmera do celular</p>
+      <p class="dica">O formulário abre direto, sem instalar nada.</p>
+    </aside>
+
+    <div class="corpo">
+      <section>
+        <h2 class="rotulo">Como funciona</h2>
+        <ol class="passos">
+          <li><i class="n">1</i><b>Abra o formulário</b><span>Leia o QR Code com a câmera ou digite o endereço abaixo.</span></li>
+          <li><i class="n">2</i><b>Conte o que houve</b><span>São 6 etapas curtas: quando, onde e o que aconteceu.</span></li>
+          <li><i class="n">3</i><b>Guarde o protocolo</b><span>Ao enviar, você recebe um número que identifica o relato.</span></li>
+        </ol>
+      </section>
+
+      <section class="situacoes">
+        <h2 class="rotulo">O que você pode relatar</h2>
+        <ul class="etiquetas">
+          <li>Negligência, imprudência ou imperícia</li>
+          <li>Risco à segurança do paciente</li>
+          <li>Falha nos registros de enfermagem</li>
+          <li>Omissão de assistência</li>
+          <li>Violação do sigilo profissional</li>
+          <li class="mais">Outras situações e pedidos de orientação ética</li>
+        </ul>
+      </section>
+
+      <section class="garantias">
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.5" r="1.2"/></svg>
+          <p style="margin:0"><b>Sigilo</b><span>Só a comissão recebe e lê os relatos.</span></p>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 20.2c.9-3.6 3.7-5.4 7.2-5.4s6.3 1.8 7.2 5.4"/><path d="M4 4l16 16" opacity=".55"/></svg>
+          <p style="margin:0"><b>Identificação opcional</b><span>Você decide se informa seu nome.</span></p>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l7 2.6v5.4c0 4.4-2.9 7.9-7 9.6-4.100-1.700-7-5.200-7-9.600V5.800z"/><path d="M8.800 12.200l2.300 2.300 4.200-4.500"/></svg>
+          <p style="margin:0"><b>Análise responsável</b><span>Cada relato é avaliado e encaminhado.</span></p>
+        </div>
+      </section>
+
+      <footer class="rodape">
+        <div><small>Ou acesse pelo endereço</small><strong>comissao-etica-enfermagem.github.io</strong></div>
+        <p>Preencha com clareza e compromisso com a veracidade das informações.</p>
+      </footer>
+    </div>
+  </main>
+  </div>
+
+<script>
+  // Na tela, encolhe a folha para caber em celulares; na impressão vale o tamanho real.
+  function ajustar() {
+    var m = document.getElementById('moldura');
+    m.style.zoom = 1;
+    var z = Math.min(1, (document.documentElement.clientWidth - 20) / m.offsetWidth);
+    m.style.zoom = z;
+  }
+  addEventListener('resize', ajustar); ajustar();
+</script>
+</body>
+</html>
